@@ -1,0 +1,37 @@
+services:
+  postgres-db:
+    image: postgres:16-alpine
+    container_name: inventario-postgres
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: AdminPassword123!
+      POSTGRES_DB: InventarioDb
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+  inventario-api:
+    container_name: inventario-api
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres-db
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      - ConnectionStrings__DefaultConnection=Host=postgres-db;Port=5432;Database=InventarioDb;Username=admin;Password=AdminPassword123!
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+volumes:
+  postgres_data:

@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inventario-api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: inventario-api
+  template:
+    metadata:
+      labels:
+        app: inventario-api
+    spec:
+      containers:
+      - name: inventario-api
+        image: miguel/inventario-api:latest 
+        ports:
+        - containerPort: 8080
+        env:
+        - name: ASPNETCORE_HTTP_PORTS
+          value: "8080"

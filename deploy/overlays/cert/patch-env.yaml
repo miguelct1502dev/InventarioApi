@@ -1,0 +1,17 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: inventario-api
+spec:
+  replicas: 2
+  template:
+    spec:
+      containers:
+      - name: inventario-api
+        env:
+        - name: ASPNETCORE_ENVIRONMENT
+          value: "Staging" # O "Certification" según tu appsettings
+        resources:
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
